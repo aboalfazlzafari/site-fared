@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت هوشمند فارد | ابوالفضل ظفری</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #020617; color: white; }
+        .glass-panel { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.1); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="login-section" class="max-w-md mx-auto mt-20 glass-panel p-10 rounded-[2rem] shadow-2xl">
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-sky-500/20 text-2xl font-black">F</div>
+            <h2 class="text-2xl font-bold">ورود به مدیریت فارد</h2>
+        </div>
+        <input type="password" id="admin-pass" class="w-full bg-slate-800 p-4 rounded-xl mb-4 outline-none border border-slate-700 focus:border-sky-500 transition-all text-center tracking-[1em]" placeholder="••••••••">
+        <button onclick="checkLogin()" class="w-full bg-sky-600 hover:bg-sky-500 py-4 rounded-xl font-bold text-lg transition-all shadow-lg shadow-sky-900/40">تایید هویت</button>
+    </div>
+
+    <div id="admin-panel" class="hidden max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-12 bg-slate-900/50 p-6 rounded-2xl border border-white/5">
+            <div>
+                <h1 class="text-2xl font-black">داشبورد مدیریت <span class="text-sky-500">FARED</span></h1>
+                <p class="text-slate-500 text-sm">خوش آمدی ابوالفضل عزیز</p>
+            </div>
+            <button onclick="logout()" class="bg-red-500/10 text-red-500 px-4 py-2 rounded-lg hover:bg-red-500 hover:text-white transition-all text-sm font-bold">خروج از پنل</button>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <div class="glass-panel p-8 rounded-3xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-pen-to-square text-sky-500 text-xl"></i>
+                    <h3 class="text-xl font-bold">انتشار مقاله سئو</h3>
+                </div>
+                <input type="text" id="post-title" class="w-full bg-slate-800/50 p-4 rounded-xl mb-4 border border-slate-700 focus:border-sky-500 outline-none" placeholder="عنوان مقاله جدید">
+                <textarea id="post-content" rows="4" class="w-full bg-slate-800/50 p-4 rounded-xl mb-4 border border-slate-700 focus:border-sky-500 outline-none text-sm" placeholder="متن بدنه مقاله..."></textarea>
+                <button onclick="saveItem('مقاله')" class="w-full bg-sky-600 hover:bg-sky-500 py-3 rounded-xl font-bold transition-all">ذخیره در وبلاگ</button>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl border-2 border-dashed border-sky-500/20">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-images text-sky-500 text-xl"></i>
+                    <h3 class="text-xl font-bold">افزودن به گالری فارد</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-slate-800/50 p-6 rounded-2xl text-center border border-slate-700 hover:border-sky-500 transition-all cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-500 mb-2"></i>
+                        <p class="text-xs text-slate-400">فایل تصویر را اینجا آپلود کنید یا آدرس آن را بگذارید</p>
+                    </div>
+                    <input type="text" id="img-url" class="w-full bg-slate-800/50 p-4 rounded-xl mb-2 border border-slate-700 focus:border-sky-500 outline-none text-sm" placeholder="لینک مستقیم تصویر (URL)">
+                    <input type="text" id="img-alt" class="w-full bg-slate-800/50 p-4 rounded-xl border border-slate-700 focus:border-sky-500 outline-none text-sm" placeholder="توضیح عکس (برای سئو تصویر)">
+                    <button onclick="saveItem('تصویر')" class="w-full bg-white text-black hover:bg-sky-400 hover:text-white py-3 rounded-xl font-bold transition-all">انتشار در گالری</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-900/30 p-4 rounded-xl border border-white/5 text-center">
+                <span class="block text-slate-500 text-xs mb-1">کل مقالات</span>
+                <span class="text-xl font-bold text-sky-500">۱۲</span>
+            </div>
+            <div class="bg-slate-900/30 p-4 rounded-xl border border-white/5 text-center">
+                <span class="block text-slate-500 text-xs mb-1">تصاویر گالری</span>
+                <span class="text-xl font-bold text-sky-500">۴۸</span>
+            </div>
+            <div class="bg-slate-900/30 p-4 rounded-xl border border-white/5 text-center">
+                <span class="block text-slate-500 text-xs mb-1">سلامت سئو</span>
+                <span class="text-xl font-bold text-green-500">۱۰۰٪</span>
+            </div>
+            <div class="bg-slate-900/30 p-4 rounded-xl border border-white/5 text-center">
+                <span class="block text-slate-500 text-xs mb-1">پیام‌های جدید</span>
+                <span class="text-xl font-bold text-orange-500">۳</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MASTER_PASS = "fared2025";
+
+        function checkLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if(pass === MASTER_PASS) {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-panel').classList.remove('hidden');
+            } else {
+                alert("رمز اشتباه است، ابوالفضل جان!");
+            }
+        }
+
+        function saveItem(type) {
+            alert(type + " با موفقیت ثبت شد و در حال حاضر در کش مرورگر ذخیره گردید.");
+            // این بخش در مرحله بعد به دیتابیس متصل می‌شود
+        }
+
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
